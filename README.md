@@ -128,6 +128,7 @@ A modpack may include `modpack.json` beside its part folders:
 {
   "format": 2,
   "name": "My custom parts",
+  "id": "putauniqueid",
   "version": "0.2.0",
   "minimum_compiler_version": "0.2.0"
 }

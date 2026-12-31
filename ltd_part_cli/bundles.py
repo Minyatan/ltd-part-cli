@@ -201,14 +201,17 @@ class Bundle:
 
 def load_modpack(path):
     pack = read_json(path)
-    allowed = {"format", "name", "version", "minimum_compiler_version"}
+    allowed = {"format", "name", "id", "version", "minimum_compiler_version"}
 
     if not isinstance(pack, dict) or set(pack) != allowed:
-        raise ValueError(f"{path}: expected format, name, version and minimum_compiler_version")
+        raise ValueError(f"{path}: expected format, name, id, version and minimum_compiler_version")
 
     check_versions(pack)
     if not isinstance(pack["name"], str) or not pack["name"].strip():
         raise ValueError("A modpack needs a name")
+
+    if not isinstance(pack["id"], str) or not pack["id"].strip():
+        raise ValueError("A modpack needs an id")
 
     version_key(pack["version"])
     version_key(pack["minimum_compiler_version"])
